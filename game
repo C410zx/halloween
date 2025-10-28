@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halloween English with Neymar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+
+        :root {
+            --primary: #8a2be2;
+            --secondary: #ff7518;
+            --accent: #00ff00;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --error: #ff3860;
+            --success: #23d160;
+            --warning: #ffdd57;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0033, #330033);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .halloween-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .moon {
+            position: absolute;
+            top: 5%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: #f5f5dc;
+            border-radius: 50%;
+            box-shadow: 0 0 30px #f5f5dc;
+            animation: glow 4s ease-in-out infinite alternate;
+        }
+
+        .bat {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            font-size: 2rem;
+            animation: fly 15s infinite linear;
+        }
+
+        .pumpkin {
+            position: absolute;
+            bottom: 10%;
+            left: 10%;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .ghost {
+            position: absolute;
+            bottom: 20%;
+            right: 15%;
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .spider {
+            position: absolute;
+            top: 30%;
+            right: 20%;
+            font-size: 2rem;
+            animation: swing 8s ease-in-out infinite;
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -50px) rotate(5deg); }
+            50% { transform: translate(200px, 0) rotate(0deg); }
+            75% { transform: translate(100px, 50px) rotate(-5deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px #f5f5dc; }
+            to { box-shadow: 0 0 40px #f5f5dc, 0 0 60px #f5f5dc; }
+        }
+
+        @keyframes swing {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--secondary);
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(255, 117, 24, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-box {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            min-width: 120px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .lives {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            margin-top: 5px;
+        }
+
+        .life {
+            width: 20px;
+            height: 20px;
+            background: var(--error);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .life.lost {
+            background: #555;
+            transform: scale(0.7);
+        }
+
+        .game-area {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scene {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .scene.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .neymar-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .neymar-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.7);
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffcc00, #ff9900);
+            position: relative;
+            animation: pulse 3s infinite;
+        }
+
+        .neymar-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .neymar-img .fallback {
+            font-size: 3.5rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .dialogue-box {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 18px;
+            border-radius: 15px;
+            max-width: 550px;
+            text-align: left;
+            position: relative;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .dialogue-box:after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent var(--secondary) transparent transparent;
+        }
+
+        .dialogue-text {
+            font-size: 1.15rem;
+            line-height: 1.5;
+        }
+
+        .question-container {
+            margin: 30px 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .question-image {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 0 20px rgba(255, 117, 24, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .question-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 117, 24, 0.9);
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .option {
+            background: rgba(138, 43, 226, 0.8);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .option:hover:before {
+            left: 100%;
+        }
+
+        .option:hover {
+            background: rgba(138, 43, 226, 1);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.5);
+        }
+
+        .option.correct {
+            background: var(--success);
+            animation: pulse 0.5s;
+        }
+
+        .option.incorrect {
+            background: var(--error);
+            animation: shake 0.5s;
+        }
+
+        .option:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 25px;
+            font-size: 1.4rem;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .correct-feedback {
+            color: var(--success);
+            background: rgba(35, 209, 96, 0.1);
+            animation: pop 0.5s;
+        }
+
+        .incorrect-feedback {
+            color: var(--error);
+            background: rgba(255, 56, 96, 0.1);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .progress-container {
+            margin: 25px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .progress {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary);
+            border-radius: 6px;
+            transition: width 0.5s ease-in-out;
+            width: 0%;
+        }
+
+        .controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover:before {
+            left: 100%;
+        }
+
+        button:hover {
+            background: #ff8c42;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 117, 24, 0.5);
+        }
+
+        .final-score {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin: 25px 0;
+            text-shadow: 0 0 15px rgba(255, 117, 24, 0.8);
+            animation: pulse 2s infinite;
+        }
+
+        .translate-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: 1px solid var(--secondary);
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .translate-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.05);
+        }
+
+        .translation {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: var(--warning);
+            display: none;
+            padding: 10px;
+            background: rgba(255, 221, 87, 0.1);
+            border-radius: 8px;
+            animation: fadeIn 0.5s;
+        }
+
+        .translation.show {
+            display: block;
+        }
+
+        .level-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.7);
+            animation: pulse 3s infinite;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle 10s linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* High score notification */
+        .high-score-notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--warning);
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid var(--warning);
+            font-size: 2rem;
+            text-align: center;
+            z-index: 100;
+            box-shadow: 0 0 30px rgba(255, 221, 87, 0.7);
+            transition: transform 0.5s;
+        }
+
+        .high-score-notification.show {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .neymar-container {
+                flex-direction: column;
+            }
+            
+            .neymar-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .dialogue-box:after {
+                left: 50%;
+                top: -20px;
+                transform: translateX(-50%);
+                border-color: transparent transparent var(--secondary) transparent;
+            }
+            
+            .logo {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                gap: 10px;
+            }
+            
+            .stat-box {
+                min-width: 100px;
+                padding: 8px 15px;
+            }
+            
+            .question-image {
+                width: 180px;
+                height: 180px;
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .game-area {
+                padding: 15px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .stat-value {
+                font-size: 1.2rem;
+            }
+            
+            .neymar-img {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .dialogue-text {
+                font-size: 1rem;
+            }
+            
+            .question-image {
+                width: 150px;
+                height: 150px;
+                font-size: 4rem;
+            }
+            
+            .option {
+                padding: 15px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="halloween-bg">
+        <div class="moon"></div>
+        <div class="bat">🦇</div>
+        <div class="pumpkin">🎃</div>
+        <div class="ghost">👻</div>
+        <div class="spider">🕷️</div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <button class="translate-btn" id="translate-btn">Translate</button>
+
+    <div class="container">
+        <header>
+            <div class="logo">Halloween English</div>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-label">Score</div>
+                    <div class="stat-value" id="score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Level</div>
+                    <div class="stat-value" id="level">1</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">High Score</div>
+                    <div class="stat-value" id="high-score">0</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-label">Lives</div>
+                    <div class="lives" id="lives">
+                        <div class="life"></div>
+                        <div class="life"></div>
+                        <div class="life"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <div class="level-badge" id="level-badge">Level 1</div>
+            
+            <!-- Intro Scene -->
+            <div id="intro-scene" class="scene active">
+                <div class="neymar-container">
+                    <div class="neymar-img">
+                        <img id="neymar-img-1" src="https://i.imgur.com/3JQ3q5j.png" alt="Neymar">
+                        <div class="fallback">⚽</div>
+                    </div>
+                    <div class="dialogue-box">
+                        <div class="dialogue-text">
+                            "Hey, I'm Neymar! Welcome to Halloween English! Let's learn some English words and collect spooky points together! Each correct answer gives you +10 points, but be careful - wrong answers cost you a life. You have 3 lives!"
+                        </div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="start-btn">Start Game</button>
+                </div>
+            </div>
+
+            <!-- Game Scene -->
+            <div id="game-scene" class="scene">
+                <div class="progress-container">
+                    <div class="progress" id="progress">Question 1 of 10</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <div class="question-image" id="question-image">🎃</div>
+                    <div class="translation" id="translation"></div>
+                </div>
+                
+                <div class="options" id="options-container">
+                    <!-- Options will be added dynamically -->
+                </div>
+                
+                <div class="feedback" id="feedback"></div>
+                
+                <div class="neymar-container" id="neymar-feedback">
+                    <div class="neymar-img">
+                        <img id="neymar-img-2" src="https://i.imgur.com/3JQ3q5j.png" alt="Neymar">
+                        <div class="fallback">⚽</div>
+                    </div>
+                    <div class="dialogue-box">
+                        <div class="dialogue-text" id="neymar-text">
+                            "Let's find the right word!"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Scene -->
+            <div id="results-scene" class="scene">
+                <div class="neymar-container">
+                    <div class="neymar-img">
+                        <img id="neymar-img-3" src="https://i.imgur.com/3JQ3q5j.png" alt="Neymar">
+                        <div class="fallback">⚽</div>
+                    </div>
+                    <div class="dialogue-box">
+                        <div class="dialogue-text" id="final-message">
+                            "Great job! You scored <span class="final-score" id="final-score">0</span> points!"
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="final-score" id="score-message"></div>
+                
+                <div class="controls">
+                    <button id="play-again-btn">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- High Score Notification -->
+    <div class="high-score-notification" id="high-score-notification">
+        🏆 New High Score! 🏆
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-spooky-ambience-927.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="correct-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="incorrect-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="level-up-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="game-over-sound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-sad-game-over-trombone-471.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Game state
+        const gameState = {
+            score: 0,
+            currentQuestion: 0,
+            totalQuestions: 10,
+            level: 1,
+            lives: 3,
+            maxLives: 3,
+            highScore: localStorage.getItem('halloweenHighScore') || 0,
+            soundEnabled: true,
+            gameActive: false
+        };
+
+        // Vocabulary data with difficulty levels
+        const vocabulary = [
+            // Level 1 - Easy
+            { emoji: "🎃", word: "Pumpkin", translation: "Abóbora", level: 1 },
+            { emoji: "👻", word: "Ghost", translation: "Fantasma", level: 1 },
+            { emoji: "🦇", word: "Bat", translation: "Morcego", level: 1 },
+            { emoji: "🍬", word: "Candy", translation: "Doce", level: 1 },
+            { emoji: "😱", word: "Scared", translation: "Assustado", level: 1 },
+            
+            // Level 2 - Medium
+            { emoji: "🕷️", word: "Spider", translation: "Aranha", level: 2 },
+            { emoji: "🕸️", word: "Spiderweb", translation: "Teia de aranha", level: 2 },
+            { emoji: "🧙", word: "Witch", translation: "Bruxa", level: 2 },
+            { emoji: "🕯️", word: "Candle", translation: "Vela", level: 2 },
+            { emoji: "🌕", word: "Moon", translation: "Lua", level: 2 },
+            
+            // Level 3 - Hard
+            { emoji: "🧛", word: "Vampire", translation: "Vampiro", level: 3 },
+            { emoji: "⚰️", word: "Coffin", translation: "Caixão", level: 3 },
+            { emoji: "🏰", word: "Castle", translation: "Castelo", level: 3 },
+            { emoji: "🐈‍⬛", word: "Black Cat", translation: "Gato Preto", level: 3 },
+            { emoji: "🧟", word: "Zombie", translation: "Zumbi", level: 3 }
+        ];
+
+        // Neymar's messages
+        const neymarMessages = {
+            correct: [
+                "Nice shot! You got it right!",
+                "Goal! Perfect answer!",
+                "You're on fire! Keep it up!",
+                "Amazing! You're a champion!",
+                "That's how we do it! Great job!"
+            ],
+            incorrect: [
+                "Try again, champion!",
+                "Almost there! Give it another shot!",
+                "Don't worry, next one will be better!",
+                "Keep training, you'll get it!",
+                "No problem, let's try another one!"
+            ],
+            final: {
+                high: "You're the GOAT of English! 🏆",
+                medium: "Great performance! You're getting better!",
+                low: "Keep training, champ! You're almost there!"
+            },
+            levelUp: [
+                "Level up! You're getting better!",
+                "Amazing! You've reached a new level!",
+                "You're on fire! Level up!",
+                "Great work! Welcome to the next level!"
+            ]
+        };
+
+        // DOM Elements
+        const introScene = document.getElementById('intro-scene');
+        const gameScene = document.getElementById('game-scene');
+        const resultsScene = document.getElementById('results-scene');
+        const startBtn = document.getElementById('start-btn');
+        const playAgainBtn = document.getElementById('play-again-btn');
+        const scoreEl = document.getElementById('score');
+        const levelEl = document.getElementById('level');
+        const highScoreEl = document.getElementById('high-score');
+        const livesEl = document.getElementById('lives');
+        const progressEl = document.getElementById('progress');
+        const progressFill = document.getElementById('progress-fill');
+        const questionImage = document.getElementById('question-image');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackEl = document.getElementById('feedback');
+        const neymarText = document.getElementById('neymar-text');
+        const finalScoreEl = document.getElementById('final-score');
+        const scoreMessageEl = document.getElementById('score-message');
+        const translateBtn = document.getElementById('translate-btn');
+        const translationEl = document.getElementById('translation');
+        const levelBadge = document.getElementById('level-badge');
+        const highScoreNotification = document.getElementById('high-score-notification');
+        const particlesContainer = document.getElementById('particles');
+
+        // Audio elements
+        const bgMusic = document.getElementById('bg-music');
+        const correctSound = document.getElementById('correct-sound');
+        const incorrectSound = document.getElementById('incorrect-sound');
+        const clickSound = document.getElementById('click-sound');
+        const levelUpSound = document.getElementById('level-up-sound');
+        const gameOverSound = document.getElementById('game-over-sound');
+
+        // Initialize game
+        function initGame() {
+            // Set up event listeners
+            startBtn.addEventListener('click', startGame);
+            playAgainBtn.addEventListener('click', startGame);
+            translateBtn.addEventListener('click', toggleTranslation);
+            
+            // Create particles
+            createParticles();
+            
+            // Update high score display
+            highScoreEl.textContent = gameState.highScore;
+            
+            // Start background music
+            playSound(bgMusic);
+        }
+
+        // Create floating particles
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 10}s`;
+                particle.style.animationDuration = `${8 + Math.random() * 7}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Start the game
+        function startGame() {
+            // Reset game state
+            gameState.score = 0;
+            gameState.currentQuestion = 0;
+            gameState.level = 1;
+            gameState.lives = gameState.maxLives;
+            gameState.gameActive = true;
+            
+            // Update UI
+            updateUI();
+            
+            // Switch to game scene
+            switchScene('game');
+            
+            // Load first question
+            loadQuestion();
+        }
+
+        // Switch between scenes
+        function switchScene(sceneName) {
+            // Hide all scenes
+            introScene.classList.remove('active');
+            gameScene.classList.remove('active');
+            resultsScene.classList.remove('active');
+            
+            // Show selected scene
+            if (sceneName === 'intro') {
+                introScene.classList.add('active');
+            } else if (sceneName === 'game') {
+                gameScene.classList.add('active');
+            } else if (sceneName === 'results') {
+                resultsScene.classList.add('active');
+                gameState.gameActive = false;
+                
+                // Update final score
+                finalScoreEl.textContent = gameState.score;
+                
+                // Check for high score
+                if (gameState.score > gameState.highScore) {
+                    gameState.highScore = gameState.score;
+                    localStorage.setItem('halloweenHighScore', gameState.highScore);
+                    highScoreEl.textContent = gameState.highScore;
+                    
+                    // Show high score notification
+                    showHighScoreNotification();
+                }
+                
+                // Show appropriate message
+                let message;
+                if (gameState.score >= 80) {
+                    message = neymarMessages.final.high;
+                } else if (gameState.score >= 50) {
+                    message = neymarMessages.final.medium;
+                } else {
+                    message = neymarMessages.final.low;
+                }
+                
+                scoreMessageEl.textContent = message;
+            }
+        }
+
+        // Show high score notification
+        function showHighScoreNotification() {
+            highScoreNotification.classList.add('show');
+            setTimeout(() => {
+                highScoreNotification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Update all UI elements
+        function updateUI() {
+            scoreEl.textContent = gameState.score;
+            levelEl.textContent = gameState.level;
+            levelBadge.textContent = `Level ${gameState.level}`;
+            
+            // Update lives
+            const lifeElements = livesEl.querySelectorAll('.life');
+            lifeElements.forEach((life, index) => {
+                if (index < gameState.lives) {
+                    life.classList.remove('lost');
+                } else {
+                    life.classList.add('lost');
+                }
+            });
+            
+            // Update progress
+            updateProgress();
+        }
+
+        // Load a new question
+        function loadQuestion() {
+            // Reset feedback
+            feedbackEl.textContent = '';
+            feedbackEl.className = 'feedback';
+            translationEl.classList.remove('show');
+            
+            // Update progress
+            updateProgress();
+            
+            // Get questions for current level
+            const levelQuestions = vocabulary.filter(item => item.level <= gameState.level);
+            
+            // Get random question from level-appropriate pool
+            const randomIndex = Math.floor(Math.random() * levelQuestions.length);
+            const currentVocab = levelQuestions[randomIndex];
+            
+            // Set question image
+            questionImage.textContent = currentVocab.emoji;
+            
+            // Generate options (one correct, three random incorrect from same level)
+            const options = [currentVocab.word];
+            
+            // Add three random incorrect options from same level
+            while (options.length < 4) {
+                const randomVocab = levelQuestions[Math.floor(Math.random() * levelQuestions.length)];
+                if (!options.includes(randomVocab.word)) {
+                    options.push(randomVocab.word);
+                }
+            }
+            
+            // Shuffle options
+            shuffleArray(options);
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Create option buttons
+            options.forEach(option => {
+                const optionBtn = document.createElement('button');
+                optionBtn.className = 'option';
+                optionBtn.textContent = option;
+                
+                optionBtn.addEventListener('click', () => {
+                    if (gameState.gameActive) {
+                        checkAnswer(option, currentVocab.word);
+                    }
+                });
+                
+                optionsContainer.appendChild(optionBtn);
+            });
+            
+            // Set Neymar's initial message
+            neymarText.textContent = "Let's find the right word!";
+        }
+
+        // Check if the answer is correct
+        function checkAnswer(selectedAnswer, correctAnswer) {
+            playSound(clickSound);
+            gameState.gameActive = false;
+            
+            // Disable all options
+            const optionButtons = document.querySelectorAll('.option');
+            optionButtons.forEach(btn => {
+                btn.disabled = true;
+                
+                if (btn.textContent === correctAnswer) {
+                    btn.classList.add('correct');
+                } else if (btn.textContent === selectedAnswer && selectedAnswer !== correctAnswer) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            // Check if answer is correct
+            if (selectedAnswer === correctAnswer) {
+                // Correct answer
+                gameState.score += 10;
+                
+                playSound(correctSound);
+                feedbackEl.textContent = "Correct! +10 points";
+                feedbackEl.className = 'feedback correct-feedback';
+                
+                // Show translation
+                const currentVocab = vocabulary.find(item => item.word === correctAnswer);
+                translationEl.textContent = `Translation: ${currentVocab.translation}`;
+                translationEl.classList.add('show');
+                
+                // Random Neymar message for correct answer
+                const randomMessage = neymarMessages.correct[Math.floor(Math.random() * neymarMessages.correct.length)];
+                neymarText.textContent = randomMessage;
+                
+                // Check for level up
+                checkLevelUp();
+            } else {
+                // Incorrect answer
+                gameState.lives--;
+                
+                playSound(incorrectSound);
+                feedbackEl.textContent = `Incorrect! The answer is ${correctAnswer}`;
+                feedbackEl.className = 'feedback incorrect-feedback';
+                
+                // Show translation
+                const currentVocab = vocabulary.find(item => item.word === correctAnswer);
+                translationEl.textContent = `Translation: ${currentVocab.translation}`;
+                translationEl.classList.add('show');
+                
+                // Random Neymar message for incorrect answer
+                const randomMessage = neymarMessages.incorrect[Math.floor(Math.random() * neymarMessages.incorrect.length)];
+                neymarText.textContent = randomMessage;
+                
+                // Check for game over
+                if (gameState.lives <= 0) {
+                    playSound(gameOverSound);
+                    setTimeout(() => {
+                        switchScene('results');
+                    }, 2000);
+                    return;
+                }
+            }
+            
+            // Update UI
+            updateUI();
+            
+            // Move to next question after a delay
+            setTimeout(() => {
+                gameState.currentQuestion++;
+                gameState.gameActive = true;
+                
+                if (gameState.currentQuestion < gameState.totalQuestions && gameState.lives > 0) {
+                    loadQuestion();
+                } else {
+                    switchScene('results');
+                }
+            }, 2000);
+        }
+
+        // Check if player should level up
+        function checkLevelUp() {
+            const oldLevel = gameState.level;
+            gameState.level = Math.floor(gameState.score / 30) + 1;
+            
+            if (gameState.level > oldLevel) {
+                playSound(levelUpSound);
+                
+                // Random level up message
+                const randomMessage = neymarMessages.levelUp[Math.floor(Math.random() * neymarMessages.levelUp.length)];
+                neymarText.textContent = randomMessage;
+                
+                // Update level badge with animation
+                levelBadge.style.animation = 'pulse 0.5s 3';
+                setTimeout(() => {
+                    levelBadge.style.animation = 'pulse 3s infinite';
+                }, 1500);
+            }
+        }
+
+        // Update progress text and bar
+        function updateProgress() {
+            const progress = ((gameState.currentQuestion + 1) / gameState.totalQuestions) * 100;
+            progressEl.textContent = `Question ${gameState.currentQuestion + 1} of ${gameState.totalQuestions}`;
+            progressFill.style.width = `${progress}%`;
+        }
+
+        // Toggle translation display
+        function toggleTranslation() {
+            if (gameScene.classList.contains('active')) {
+                translationEl.classList.toggle('show');
+            }
+        }
+
+        // Utility function to shuffle array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Play sound if enabled
+        function playSound(audio) {
+            if (gameState.soundEnabled) {
+                audio.currentTime = 0;
+                audio.play().catch(e => console.log("Audio play failed:", e));
+            }
+        }
+
+        // Initialize the game when the page loads
+        window.addEventListener('load', initGame);
+    </script>
+</body>
+</html>
